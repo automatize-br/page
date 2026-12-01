@@ -1,17 +1,32 @@
 import { useMemo, useState } from "react";
 import { ClientOnly } from "@tanstack/react-router";
-import { Calculator, Crown, User, Users } from "lucide-react";
+import { Calculator, Crown, Repeat, User } from "lucide-react";
 
-const PRICE = 245;
+// Comissão do Programa de Afiliados: 20% do valor da assinatura, todo mês.
+const COMMISSION_RATE = 0.2;
+
+type Plan = { id: string; name: string; price: number };
+
+// Planos atuais da Vupia (mesmos valores da seção #oferta).
+const PLUS: Plan = { id: "plus", name: "Plus", price: 14.9 };
+const PRIME: Plan = { id: "prime", name: "Prime", price: 29.9 };
+const ULTRA: Plan = { id: "ultra", name: "Ultra", price: 69.9 };
+const plans: Plan[] = [PLUS, PRIME, ULTRA];
 
 // Formatação determinística (igual no servidor e em qualquer navegador).
+const brl = (value: number) => {
+  const cents = Math.round(value * 100);
+  const whole = Math.floor(cents / 100)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const frac = (cents % 100).toString().padStart(2, "0");
+  return `R$ ${whole},${frac}`;
+};
+
 const int = (value: number) =>
   Math.round(value)
     .toString()
     .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-const brl = (value: number) => `R$ ${int(value)}`;
-
-type SimulatorMode = "afiliado" | "embaixador";
 
 function SalesField({
   label,
@@ -36,8 +51,8 @@ function SalesField({
       <input
         type="range"
         min={0}
-        max={5000}
-        step={10}
+        max={500}
+        step={5}
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(Number(e.currentTarget.value))}
@@ -58,29 +73,26 @@ function SalesField({
   );
 }
 
-export function CommissionSimulator({ mode }: { mode: SimulatorMode }) {
+export function CommissionSimulator() {
   // O simulador interativo monta só no navegador, evitando que diferenças
   // entre servidor e navegador deixem a barra "solta" sem atualizar os números.
   return (
-    <ClientOnly fallback={<SimulatorView mode={mode} static />}>
-      <SimulatorView mode={mode} />
+    <ClientOnly fallback={<SimulatorView static />}>
+      <SimulatorView />
     </ClientOnly>
   );
 }
 
-function SimulatorView({ mode, static: isStatic }: { mode: SimulatorMode; static?: boolean }) {
-  const [sales, setSales] = useState(1000);
-  const [friendSales, setFriendSales] = useState(1000);
-  const [networkSales, setNetworkSales] = useState(1000);
+function SimulatorView({ static: isStatic }: { static?: boolean }) {
+  const [planId, setPlanId] = useState("prime");
+  const [sales, setSales] = useState(50);
+
+  const plan = plans.find((p) => p.id === planId) ?? PRIME;
 
   const result = useMemo(() => {
-    const own = sales * PRICE * (mode === "embaixador" ? 0.5 : 0.4);
-    const friend = mode === "embaixador" ? friendSales * PRICE * 0.1 : 0;
-    const network = mode === "embaixador" ? networkSales * PRICE * 0.01 : 0;
-    return { own, friend, network, total: own + friend + network };
-  }, [mode, sales, friendSales, networkSales]);
-
-  const isEmbaixador = mode === "embaixador";
+    const monthly = sales * plan.price * COMMISSION_RATE;
+    return { monthly, yearly: monthly * 12, perSale: plan.price * COMMISSION_RATE };
+  }, [plan, sales]);
 
   return (
     <section className="rounded-[32px] border border-border bg-card p-7 shadow-sm sm:p-12">
@@ -90,36 +102,44 @@ function SimulatorView({ mode, static: isStatic }: { mode: SimulatorMode; static
         </p>
         <h2 className="mt-3 text-[clamp(1.5rem,3vw,2rem)] font-bold tracking-tight">Simule suas comissões</h2>
         <p className="mt-2 text-[14px] font-medium text-muted-foreground">
-          Arraste ou digite a quantidade de vendas &nbsp;|&nbsp; Produto: {brl(PRICE)}
+          Arraste ou digite quantos clientes ativos você indicou &nbsp;|&nbsp; Comissão de 20% recorrente
         </p>
       </div>
 
-      <div className={`mt-8 grid gap-4 ${isEmbaixador ? "lg:grid-cols-3" : "mx-auto max-w-[420px]"}`}>
+      <div className="mt-8 grid gap-3 sm:grid-cols-3">
+        {plans.map((p) => {
+          const active = p.id === plan.id;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => !isStatic && setPlanId(p.id)}
+              disabled={Boolean(isStatic)}
+              aria-pressed={active}
+              className={`rounded-2xl border p-4 text-left transition ${
+                active
+                  ? "border-offer-rose bg-offer-band-bg shadow-sm"
+                  : "border-border bg-background hover:border-offer-rose/40"
+              }`}
+            >
+              <span className="block text-[13px] font-bold">{p.name}</span>
+              <span className="mt-1 block text-[12px] text-muted-foreground">{brl(p.price)}/mês</span>
+              <span className="mt-2 block text-[12px] font-bold text-offer-rose">
+                {brl(p.price * COMMISSION_RATE)}/mês por cliente
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mx-auto mt-4 max-w-[420px]">
         <SalesField
-          label="Suas vendas"
-          hint={isEmbaixador ? "Comissão de 50% por venda" : "Comissão de 40% por venda"}
+          label="Clientes ativos indicados"
+          hint={`Você recebe ${brl(result.perSale)} por mês, por cliente`}
           value={sales}
           onChange={setSales}
           disabled={Boolean(isStatic)}
         />
-        {isEmbaixador && (
-          <>
-            <SalesField
-              label="Vendas do seu amigo"
-              hint="Você recebe 10% sobre essas vendas"
-              value={friendSales}
-              onChange={setFriendSales}
-              disabled={Boolean(isStatic)}
-            />
-            <SalesField
-              label="Vendas do amigo do amigo"
-              hint="Você recebe 1% sobre essas vendas"
-              value={networkSales}
-              onChange={setNetworkSales}
-              disabled={Boolean(isStatic)}
-            />
-          </>
-        )}
       </div>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -130,50 +150,43 @@ function SimulatorView({ mode, static: isStatic }: { mode: SimulatorMode; static
           <div className="mt-4 grid gap-2.5">
             <p className="flex items-baseline justify-between gap-3">
               <span className="text-[13px] text-foreground">
-                <strong className="text-offer-rose">{isEmbaixador ? "50%" : "40%"}</strong> das suas vendas
+                <strong className="text-offer-rose">20%</strong> do plano {plan.name} por cliente
               </span>
-              <span className="text-[14px] font-bold">{brl(result.own)}</span>
+              <span className="text-[14px] font-bold">{brl(result.perSale)}</span>
             </p>
-            {isEmbaixador && (
-              <>
-                <p className="flex items-baseline justify-between gap-3">
-                  <span className="text-[13px] text-foreground">
-                    <strong className="text-offer-rose">10%</strong> das vendas do seu amigo
-                  </span>
-                  <span className="text-[14px] font-bold">{brl(result.friend)}</span>
-                </p>
-                <p className="flex items-baseline justify-between gap-3">
-                  <span className="text-[13px] text-foreground">
-                    <strong className="text-offer-rose">1%</strong> das vendas da rede
-                  </span>
-                  <span className="text-[14px] font-bold">{brl(result.network)}</span>
-                </p>
-              </>
-            )}
+            <p className="flex items-baseline justify-between gap-3">
+              <span className="text-[13px] text-foreground">
+                <strong className="text-offer-rose">{int(sales)}</strong> clientes ativos
+              </span>
+              <span className="text-[14px] font-bold">{brl(result.monthly)}/mês</span>
+            </p>
+            <p className="flex items-baseline justify-between gap-3">
+              <span className="text-[13px] text-foreground">
+                <strong className="text-offer-rose">12 meses</strong> de recorrência
+              </span>
+              <span className="text-[14px] font-bold">{brl(result.yearly)}</span>
+            </p>
           </div>
-          {isEmbaixador && (
-            <p className="mt-4 flex items-center gap-2 border-t border-border pt-4 text-[13px] text-muted-foreground">
-              <Users className="h-4 w-4 shrink-0 text-offer-rose" aria-hidden />
-              Como afiliado comum, o mesmo volume renderia {brl(sales * PRICE * 0.4)}.
-            </p>
-          )}
+          <p className="mt-4 flex items-center gap-2 border-t border-border pt-4 text-[13px] text-muted-foreground">
+            <Repeat className="h-4 w-4 shrink-0 text-offer-rose" aria-hidden />
+            A comissão é paga todo mês enquanto o cliente permanecer assinante.
+          </p>
         </div>
 
         <div className="rounded-2xl bg-offer-rose p-6 text-white shadow-xl shadow-offer-rose/25">
           <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-white/70">
-            <Crown className="h-4 w-4" aria-hidden /> {isEmbaixador ? "Você recebe como Embaixador" : "Você recebe como Afiliado"}
+            <Crown className="h-4 w-4" aria-hidden /> Você recebe por mês
           </p>
-          <p className="mt-2 text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{brl(result.total)}</p>
+          <p className="mt-2 text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{brl(result.monthly)}</p>
           <p className="mt-2 text-[13px] text-white/80">
-            {isEmbaixador
-              ? "Soma de 50% das suas vendas + 10% das vendas do seu amigo + 1% da rede."
-              : "40% de comissão sobre cada venda feita pelo seu link."}
+            20% do plano {plan.name} sobre {int(sales)} clientes ativos — até {brl(result.yearly)} em 12 meses.
           </p>
         </div>
       </div>
 
       <p className="mt-6 text-center text-[12px] leading-relaxed text-muted-foreground">
-        Simulação ilustrativa com valores de exemplo. Os ganhos reais dependem do volume de vendas de cada parceiro.
+        Simulação ilustrativa com valores de exemplo. Os ganhos reais dependem do volume e da permanência dos
+        clientes indicados.
       </p>
     </section>
   );

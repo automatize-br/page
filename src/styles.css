@@ -31,6 +31,9 @@
   --color-steps-rose: var(--steps-rose);
   --color-steps-body: var(--steps-body);
   --color-steps-icon-base: var(--steps-icon-base);
+  --color-steps-manual-ink: var(--steps-manual-ink);
+  --color-steps-manual-muted: var(--steps-manual-muted);
+  --color-steps-manual-border: var(--steps-manual-border);
   --color-vsl-frame-border: var(--vsl-frame-border);
   --color-vsl-sidebar: var(--vsl-sidebar);
   --color-vsl-sidebar-pill: var(--vsl-sidebar-pill);
@@ -112,6 +115,10 @@
   --color-offer-divider: var(--offer-divider);
   --color-offer-pill-bg: var(--offer-pill-bg);
   --color-offer-band-bg: var(--offer-band-bg);
+  --color-offer-urgency-bg: var(--offer-urgency-bg);
+  --color-offer-urgency-ink: var(--offer-urgency-ink);
+  --color-offer-save-bg: var(--offer-save-bg);
+  --color-offer-save-ink: var(--offer-save-ink);
   --color-offer-card-surface: var(--offer-card-surface);
   --color-offer-card-ink: var(--offer-card-ink);
   --color-offer-card-price: var(--offer-card-price);
@@ -127,6 +134,7 @@
   --color-offer-card-divider: var(--offer-card-divider);
   --color-offer-card-feature: var(--offer-card-feature);
   --color-offer-cta-ink: var(--offer-cta-ink);
+  --color-offer-cta-surface: var(--offer-cta-surface);
   --color-partner-bg: var(--partner-bg);
   --color-partner-foreground: var(--partner-foreground);
   --color-partner-sub: var(--partner-sub);
@@ -157,6 +165,7 @@
   --color-faq-hover: var(--faq-hover);
   --color-faq-icon: var(--faq-icon);
   --color-faq-shape: var(--faq-shape);
+  --color-faq-accent: var(--faq-accent);
   --color-faq-whatsapp: var(--faq-whatsapp);
   --color-faq-whatsapp-soft: var(--faq-whatsapp-soft);
   --color-faq-whatsapp-foreground: var(--faq-whatsapp-foreground);
@@ -177,6 +186,23 @@
   --color-footer-border: var(--footer-border);
   --color-footer-card: var(--footer-card);
   --color-soft: var(--soft);
+  --color-functions-video-bg: var(--functions-video-bg);
+  --color-functions-panel-border: var(--functions-panel-border);
+  --color-steps3-connect-header: var(--steps3-connect-header);
+  --color-steps3-connect-bg: var(--steps3-connect-bg);
+  --color-steps3-connect-border: var(--steps3-connect-border);
+  --color-steps3-connect-status-bg: var(--steps3-connect-status-bg);
+  --color-steps3-connect-status-ink: var(--steps3-connect-status-ink);
+  --color-steps3-connect-divider: var(--steps3-connect-divider);
+  --color-steps3-wa-badge: var(--steps3-wa-badge);
+  --color-steps3-config-header: var(--steps3-config-header);
+  --color-steps3-config-bg: var(--steps3-config-bg);
+  --color-steps3-config-border: var(--steps3-config-border);
+  --color-steps3-send-header: var(--steps3-send-header);
+  --color-steps3-send-bg: var(--steps3-send-bg);
+  --color-steps3-send-border: var(--steps3-send-border);
+  --color-steps3-send-status-ink: var(--steps3-send-status-ink);
+  --color-steps3-panel-foreground: var(--steps3-panel-foreground);
 }
 
 :root {
@@ -201,6 +227,8 @@
   --input: oklch(0.9111 0.01019 345.43);
   --ring: oklch(0.55 0.19 3);
   --ink: oklch(0.17 0.004 285);
+  --success: oklch(0.68 0.17 150);
+  --success-foreground: oklch(1 0 0);
   --ink-surface: oklch(0.22 0.005 285);
   --ink-border: oklch(1 0 0 / 10%);
   --ink-foreground: oklch(0.97 0 0);
@@ -208,12 +236,25 @@
   --brand-header: oklch(0.53167 0.20397 8.18);
   --header-foreground: oklch(1 0 0);
   --video-surface: oklch(0.94 0.008 50);
-  --features-bg: oklch(0.97788 0.00418 56.38);
-  --features-card-border: oklch(0.898 0.02502 348.56);
-  --features-icon-bg: oklch(0.93456 0.03231 353.32);
-  --features-title: oklch(0.23636 0.02023 329.89);
-  --features-desc: oklch(0.4599 0.02508 333.34);
-  --features-shadow: 0 6px 20px color-mix(in oklab, var(--features-title) 3.5%, transparent);
+  /* Principais funções — faixa escura */
+  --functions-bg: oklch(0.18028 0.01191 319.46);
+  --functions-card: oklch(0.225 0.014 325);
+  --functions-card-border: oklch(0.32 0.022 335);
+  --functions-title: oklch(0.965 0.008 335);
+  --functions-desc: oklch(0.78 0.018 336);
+  --functions-accent: oklch(0.68 0.205 9.35);
+  --functions-shadow: 0 8px 24px color-mix(in oklab, black 32%, transparent);
+  --functions-panel-line: oklch(0.68 0.205 9.35 / 0.6);
+  /* O que o seu Robô faz — faixa clara */
+  --features-bg: #FFFFFF;
+  --features-card: #F7F8FE;
+  --features-card-border: #E3E7F2;
+  --features-icon-bg: #FCE7F0;
+  --features-title: #111827;
+  --features-desc: #6B7280;
+  --features-accent: #C0144C;
+  --features-shadow: 0 10px 30px -18px rgb(17 24 39 / 16%);
+  --features-shadow-hover: 0 18px 38px -18px rgb(17 24 39 / 24%);
   --stores-bg: #FBE3EC;
   --stores-bg-deep: #F7D0DE;
   --stores-title: #241B23;
@@ -224,6 +265,73 @@
   --stores-pill: #FFFFFF;
   --stores-pill-border: #EFB2C8;
   --stores-name: oklch(0.31838 0.024234 331.8);
+  --platforms-bg: #F2F3FC;
+  --platforms-title: #111827;
+  --platforms-pink: #C0144C;
+  --platforms-desc: #6B7280;
+  --platforms-card: #FFFFFF;
+  --platforms-dashed-border: #DDE1E9;
+  --platforms-plus-bg: #FCE7F0;
+  --platforms-plus: #C0144C;
+  --steps3-pink: #ED0060;
+  --steps3-pink-soft: #FFE6F0;
+  --steps3-desc: #625E72;
+  --steps3-border: #E9E2F3;
+  --steps3-lavender: #F5F2FF;
+  --steps3-blush: #FFF1F7;
+  --steps3-green: #128C4A;
+  --steps3-green-bg: #E3F7EA;
+  --steps3-chat: #EEF7EE;
+  --rec-bg: #FAFAF8;
+  --rec-card: #FFFFFF;
+  --rec-ink: #20232B;
+  --rec-desc: #596273;
+  --rec-border: #E5E7EB;
+  --rec-pink: #ED0060;
+  --rec-pink-soft: #FFE4EE;
+  --rec-dark: #22252D;
+  --rec-dark-desc: #C9CDD6;
+  --rec-panel: #F6F7F9;
+  --rec-wa: #E2F2DD;
+  --rec-wa-ink: #128C4A;
+  --rec-peach: #FFF2E7;
+  --rec-peach-2: #FFE6CF;
+  --rec-peach-ink: #C96A27;
+  --rec-mint: #E9F5EE;
+  --rec-status: #25A244;
+  --rec-chat: #F1F0EB;
+  --rec-rose: #FFF0F5;
+  --rec-rose-border: #F8C9DA;
+  --rec-green-soft: #EEF6F0;
+  --rec-group: #1F6B3E;
+  --rec-slate: #EEF0F3;
+  --rec-blue: #EDF5FC;
+  --rec-blue-2: #DFEDFA;
+  --rec-blue-ink: #426B91;
+  --rec-teal: #EAF6F5;
+  --rec-teal-border: #CFE5E1;
+  --rec-teal-ink: #2A7F78;
+  --rec-line: #D5D9E0;
+  --rec-shadow: 0 4px 14px rgba(24,28,36,0.06);
+  /* Local illustration themes: connection → configuration → sending. */
+  --steps3-connect-header: oklch(from #92234E l c h);
+  --steps3-connect-bg: oklch(from #FBE5EF l c h);
+  --steps3-connect-border: oklch(from #EABCCD l c h);
+  --steps3-connect-status-bg: oklch(from #FFF0F6 l c h);
+  --steps3-connect-status-ink: oklch(from #9C2456 l c h);
+  --steps3-connect-divider: oklch(from #F1DDE7 l c h);
+  --steps3-wa-badge: oklch(from #25D366 l c h);
+  --steps3-config-header: oklch(from #48235F l c h);
+  --steps3-config-bg: oklch(from #EBE4FA l c h);
+  --steps3-config-border: oklch(from #CEC0E5 l c h);
+  --steps3-send-header: oklch(from #008B46 l c h);
+  --steps3-send-bg: oklch(from #E4F0E6 l c h);
+  --steps3-send-border: oklch(from #B7DDC8 l c h);
+  --steps3-send-status-ink: oklch(from #006B35 l c h);
+  --steps3-panel-foreground: oklch(1 0 0);
+  --functions-video-bg: oklch(0.19 0.045 271);
+  --functions-panel-border: oklch(0.927 0.006 265);
+  --functions-panel-shadow: 0 24px 60px -32px color-mix(in oklab, oklch(0.19 0.02 271) 26%, transparent);
   --cashback-bg: var(--ink);
   --cashback-bg-gradient: var(--ink-surface);
   --cashback-foreground: #FAF7F5;
@@ -255,6 +363,10 @@
   --offer-divider: #EEE5E9;
   --offer-pill-bg: #FBE4ED;
   --offer-band-bg: #FCE6EE;
+  --offer-urgency-bg: #241B23;
+  --offer-urgency-ink: #ffffff;
+  --offer-save-bg: #DCFCE7;
+  --offer-save-ink: #15803D;
   /* Superfície do card de preço (o "modal"): no desktop é branco; no celular
      vira rosa forte com textos claros. */
   --offer-card-surface: #ffffff;
@@ -297,15 +409,16 @@
   --proof-border: rgb(36 27 35 / 8%);
   --proof-star: #FFB800;
   --proof-avatar-bg: #F4DCE5;
-  --faq-bg: oklch(0.965 0.02 350);
+  --faq-bg: #F2F3FC;
   --faq-title: oklch(0.16 0.018 325);
   --faq-muted: oklch(0.48 0.025 300);
-  --faq-panel: oklch(0.97 0.018 350);
+  --faq-panel: #FFFFFF;
   --faq-card: oklch(1 0 0 / 92%);
-  --faq-border: oklch(0.89 0.012 340);
-  --faq-hover: oklch(0.76 0.1 355);
-  --faq-icon: oklch(0.95 0.03 350);
-  --faq-shape: oklch(0.89 0.09 350);
+  --faq-border: #DDE1E9;
+  --faq-hover: #B9C2EA;
+  --faq-icon: #E6E9FA;
+  --faq-shape: #C7CEF5;
+  --faq-accent: #5B6BD8;
   --faq-whatsapp: oklch(0.69 0.2 145);
   --faq-whatsapp-soft: oklch(0.96 0.04 145);
   --faq-whatsapp-foreground: oklch(1 0 0);
@@ -344,14 +457,17 @@
   --hero-rose-2: oklch(0.895 0.071 351);
   --hero-rose-3: oklch(0.798 0.13 351);
   --hero-rose-4: oklch(0.704 0.186 351);
-  --steps-background: oklch(0.18028 0.01191 319.46);
-  --steps-card: oklch(0.29008 0.02361 335.19);
-  --steps-card-dark: oklch(0.203 0.019 331);
-  --steps-border: oklch(0.39427 0.03125 334.55);
-  --steps-foreground: oklch(1 0 0);
+  --steps-background: #F2F3FC;
+  --steps-card: oklch(0.99 0.006 85);
+  --steps-card-dark: oklch(0.235 0.018 320);
+  --steps-border: #DDE1E9;
+  --steps-foreground: oklch(0.22 0.02 330);
   --steps-rose: oklch(0.67292 0.20337 2.13);
-  --steps-body: oklch(0.85530 0.01882 336.60);
-  --steps-icon-base: oklch(0.34433 0.04326 342.90);
+  --steps-body: oklch(0.50 0.022 320);
+  --steps-icon-base: oklch(0.88 0.02 85);
+  --steps-manual-ink: oklch(0.965 0.008 335);
+  --steps-manual-muted: oklch(0.78 0.018 336);
+  --steps-manual-border: oklch(0.36 0.022 330);
   --vsl-frame-border: oklch(0.35910 0.04360 337.64);
   --vsl-sidebar: oklch(0.20824 0.02313 309.20);
   --vsl-sidebar-pill: oklch(0.29921 0.04758 337.72);
@@ -384,19 +500,31 @@
   --glow: none;
   --shadow-glow: none;
   --shadow-soft: 0 16px 50px color-mix(in oklab, var(--primary) 8%, transparent);
+  --shadow-platforms: 0 16px 38px -18px rgba(96, 62, 178, 0.16), 0 4px 14px -8px rgba(96, 62, 178, 0.10);
 }
 
 @theme inline {
   --color-ink: var(--ink);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
   --color-ink-surface: var(--ink-surface);
   --color-ink-border: var(--ink-border);
   --color-ink-foreground: var(--ink-foreground);
   --color-ink-muted: var(--ink-muted);
   --color-features-bg: var(--features-bg);
+  --color-features-card: var(--features-card);
   --color-features-card-border: var(--features-card-border);
   --color-features-icon-bg: var(--features-icon-bg);
   --color-features-title: var(--features-title);
   --color-features-desc: var(--features-desc);
+  --color-features-accent: var(--features-accent);
+  --color-functions-bg: var(--functions-bg);
+  --color-functions-card: var(--functions-card);
+  --color-functions-card-border: var(--functions-card-border);
+  --color-functions-title: var(--functions-title);
+  --color-functions-desc: var(--functions-desc);
+  --color-functions-accent: var(--functions-accent);
+  --color-functions-panel-line: var(--functions-panel-line);
   --color-stores-bg: var(--stores-bg);
   --color-stores-title: var(--stores-title);
   --color-stores-pink: var(--stores-pink);
@@ -406,6 +534,54 @@
   --color-stores-pill: var(--stores-pill);
   --color-stores-pill-border: var(--stores-pill-border);
   --color-stores-name: var(--stores-name);
+  --color-platforms-bg: var(--platforms-bg);
+  --color-platforms-title: var(--platforms-title);
+  --color-platforms-pink: var(--platforms-pink);
+  --color-platforms-desc: var(--platforms-desc);
+  --color-platforms-card: var(--platforms-card);
+  --color-platforms-dashed-border: var(--platforms-dashed-border);
+  --color-platforms-plus-bg: var(--platforms-plus-bg);
+  --color-platforms-plus: var(--platforms-plus);
+  --color-steps3-pink: var(--steps3-pink);
+  --color-steps3-pink-soft: var(--steps3-pink-soft);
+  --color-steps3-desc: var(--steps3-desc);
+  --color-steps3-border: var(--steps3-border);
+  --color-steps3-lavender: var(--steps3-lavender);
+  --color-steps3-blush: var(--steps3-blush);
+  --color-steps3-green: var(--steps3-green);
+  --color-steps3-green-bg: var(--steps3-green-bg);
+  --color-steps3-chat: var(--steps3-chat);
+  --color-rec-bg: var(--rec-bg);
+  --color-rec-card: var(--rec-card);
+  --color-rec-ink: var(--rec-ink);
+  --color-rec-desc: var(--rec-desc);
+  --color-rec-border: var(--rec-border);
+  --color-rec-pink: var(--rec-pink);
+  --color-rec-pink-soft: var(--rec-pink-soft);
+  --color-rec-dark: var(--rec-dark);
+  --color-rec-dark-desc: var(--rec-dark-desc);
+  --color-rec-panel: var(--rec-panel);
+  --color-rec-wa: var(--rec-wa);
+  --color-rec-wa-ink: var(--rec-wa-ink);
+  --color-rec-peach: var(--rec-peach);
+  --color-rec-peach-2: var(--rec-peach-2);
+  --color-rec-peach-ink: var(--rec-peach-ink);
+  --color-rec-mint: var(--rec-mint);
+  --color-rec-status: var(--rec-status);
+  --color-rec-chat: var(--rec-chat);
+  --color-rec-rose: var(--rec-rose);
+  --color-rec-rose-border: var(--rec-rose-border);
+  --color-rec-green-soft: var(--rec-green-soft);
+  --color-rec-group: var(--rec-group);
+  --color-rec-slate: var(--rec-slate);
+  --color-rec-blue: var(--rec-blue);
+  --color-rec-blue-2: var(--rec-blue-2);
+  --color-rec-blue-ink: var(--rec-blue-ink);
+  --color-rec-teal: var(--rec-teal);
+  --color-rec-teal-border: var(--rec-teal-border);
+  --color-rec-teal-ink: var(--rec-teal-ink);
+  --color-rec-line: var(--rec-line);
+  --shadow-rec: var(--rec-shadow);
   --color-cashback-bg: var(--cashback-bg);
   --color-cashback-foreground: var(--cashback-foreground);
   --color-cashback-pill: var(--cashback-pill);
@@ -441,21 +617,19 @@
 }
 
 @utility bg-glow { background-image: var(--glow); }
+@utility no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; &::-webkit-scrollbar { display: none; } }
 @utility shadow-glow { box-shadow: var(--shadow-glow); }
 @utility shadow-soft { box-shadow: var(--shadow-soft); }
 @utility shadow-routine { box-shadow: var(--routine-shadow); }
 @utility shadow-features { box-shadow: var(--features-shadow); }
+@utility shadow-features-hover { box-shadow: var(--features-shadow-hover); }
+@utility shadow-functions-card { box-shadow: var(--functions-shadow); }
+@utility shadow-functions { box-shadow: var(--functions-panel-shadow); }
 @utility shadow-faq-float { box-shadow: var(--faq-shadow-float); }
 @utility shadow-faq-item { box-shadow: var(--faq-shadow-item); }
 @utility shadow-growth { box-shadow: var(--growth-shadow); }
 @utility shadow-growth-hover { box-shadow: 0 22px 60px color-mix(in oklab, var(--growth-title) 12%, transparent); }
 
-@utility stores-glow {
-  background:
-    radial-gradient(46% 50% at 0% 16%, color-mix(in oklab, var(--stores-bg-deep) 85%, transparent), transparent 72%),
-    radial-gradient(46% 50% at 100% 16%, color-mix(in oklab, var(--stores-bg-deep) 85%, transparent), transparent 72%),
-    radial-gradient(56% 44% at 50% 104%, color-mix(in oklab, var(--stores-bg-deep) 75%, transparent), transparent 74%);
-}
 @utility shadow-growth-icon { box-shadow: var(--growth-icon-shadow); }
 @utility growth-lines {
   position: absolute;
@@ -511,10 +685,10 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(50% 42% at 0% 0%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 72%),
-    radial-gradient(46% 40% at 100% 8%, color-mix(in oklab, var(--primary) 8%, transparent), transparent 74%),
-    radial-gradient(44% 38% at 100% 100%, color-mix(in oklab, var(--primary) 9%, transparent), transparent 74%),
-    radial-gradient(38% 34% at 0% 92%, color-mix(in oklab, var(--primary) 7%, transparent), transparent 76%);
+    radial-gradient(50% 42% at 0% 0%, color-mix(in oklab, var(--faq-accent) 12%, transparent), transparent 72%),
+    radial-gradient(46% 40% at 100% 8%, color-mix(in oklab, var(--faq-accent) 9%, transparent), transparent 74%),
+    radial-gradient(44% 38% at 100% 100%, color-mix(in oklab, var(--faq-accent) 10%, transparent), transparent 74%),
+    radial-gradient(38% 34% at 0% 92%, color-mix(in oklab, var(--faq-accent) 8%, transparent), transparent 76%);
 }
 @utility faq-shimmer-text {
   background-image: linear-gradient(110deg, var(--primary) 0%, color-mix(in oklab, var(--primary) 55%, var(--faq-title)) 20%, var(--faq-title) 42%, color-mix(in oklab, var(--primary) 55%, var(--faq-title)) 62%, var(--primary) 82%, color-mix(in oklab, var(--primary) 55%, var(--faq-title)) 100%);
@@ -801,3 +975,64 @@ h1,h2,h3{font-family:var(--font-display)}
     --offer-card-feature: rgb(255 255 255 / 78%);
   }
 }
+
+/* CTA do plano em destaque: borda fluida girando + pulso leve */
+@property --cta-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.cta-flow {
+  position: relative;
+  padding: 3px;
+  border-radius: 999px;
+  background-image: conic-gradient(
+    from var(--cta-angle),
+    var(--offer-rose) 0deg,
+    var(--offer-rose-deep) 55deg,
+    #ff9cc4 115deg,
+    var(--offer-rose-deep) 175deg,
+    var(--offer-rose) 240deg,
+    #ffc9dd 300deg,
+    var(--offer-rose) 360deg
+  );
+  animation: cta-spin 4.5s linear infinite, cta-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes cta-spin {
+  to {
+    --cta-angle: 360deg;
+  }
+}
+
+@keyframes cta-pulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 16px rgb(217 29 99 / 18%), 0 0 0 0 rgb(237 23 100 / 28%);
+  }
+  50% {
+    box-shadow: 0 10px 22px rgb(217 29 99 / 30%), 0 0 0 4px rgb(237 23 100 / 10%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-flow {
+    animation: none;
+  }
+}
+
+@keyframes status-fill { from { width: 0 } to { width: 100% } }
+.status-fill { animation: status-fill 2.5s linear forwards; }
+@keyframes status-in { from { opacity: 0; transform: scale(.9) } to { opacity: 1; transform: none } }
+.status-in { animation: status-in .4s ease-out; }
+@media (prefers-reduced-motion: reduce) { .status-fill { animation: none; width: 100%; } .status-in { animation: none; } }
+
+/* Métricas da Shopee: o valor cabe em 1 linha em qualquer largura de card */
+.rec-metrics { container-type: inline-size; }
+.rec-metric-value { font-size: clamp(12px, calc(7.45cqw - 3.6px), 22px); }
+
+/* Varredura decorativa do QR Code nos três passos. */
+@keyframes steps-qr-scan { 0%, 100% { top: 3px; } 50% { top: calc(100% - 5px); } }
+.steps-qr-scan { animation: steps-qr-scan 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .steps-qr-scan { animation: none; } }

@@ -8,15 +8,15 @@ import { canonical, breadcrumbSchema, articleSchema, faqSchema } from "@/lib/seo
 const config: SeoPageConfig = {
   path: "/programa-de-afiliados",
   eyebrow: "Programa de Afiliados Vupia",
-  h1: "Ganhe indicando a Vupia",
+  h1: "Ganhe 20% recorrente indicando a Vupia",
   quickAnswer:
-    "O Programa de Afiliados Vupia paga 40% de comissão sobre cada venda feita através da sua indicação: você divulga com materiais prontos, acompanha os resultados e recebe 40% por cada venda.",
+    "O Programa de Afiliados Vupia paga comissão de 20% recorrente sobre cada venda feita através da sua indicação: você divulga com materiais prontos, acompanha os resultados e recebe 20% todo mês enquanto o cliente permanecer assinante.",
   breadcrumb: [{ label: "Home", href: "/" }, { label: "Programa de Afiliados" }],
   sections: [
     {
       heading: "O que é o Programa de Afiliados Vupia",
       body: [
-        "É o programa de parceria da Vupia para quem quer ganhar indicando uma ferramenta que já usa e confia. Você recebe um link exclusivo, divulga para a sua audiência e ganha 40% de comissão por cada venda realizada através dele.",
+        "É o programa de parceria da Vupia para quem quer ganhar indicando uma ferramenta que já usa e confia. Você recebe um link exclusivo, divulga para a sua audiência e ganha comissão de 20% recorrente por cada venda realizada através dele.",
       ],
     },
     {
@@ -25,8 +25,15 @@ const config: SeoPageConfig = {
       list: [
         "Você se cadastra no programa e recebe seu link de indicação.",
         "Divulga para sua audiência com materiais prontos para divulgação.",
-        "Cada venda feita pelo seu link gera 40% de comissão para você.",
+        "Cada venda feita pelo seu link gera comissão de 20% recorrente para você.",
+        "Você recebe todo mês enquanto o cliente indicado continuar assinante.",
         "Você acompanha cliques, conversões e resultados no painel.",
+      ],
+    },
+    {
+      heading: "O que significa comissão recorrente",
+      body: [
+        "Recorrente é o oposto de pagamento único: em vez de receber uma vez só, você recebe 20% do valor da assinatura do cliente todos os meses, enquanto ele permanecer ativo. Indique hoje e continue recebendo daqui a um ano se o cliente continuar com a Vupia.",
       ],
     },
     {
@@ -48,23 +55,22 @@ const config: SeoPageConfig = {
       a: "Recomendamos que você conheça a plataforma para indicar com propriedade, mas o cadastro no programa é aberto a criadores e divulgadores em geral.",
     },
     {
+      q: "A comissão de 20% é recorrente mesmo?",
+      a: "Sim. Você recebe 20% do valor da assinatura do cliente todos os meses, enquanto ele permanecer ativo. Não é um pagamento único pela primeira venda.",
+    },
+    {
       q: "Como acompanho minhas vendas?",
       a: "O programa oferece acompanhamento de resultados: você vê cliques, conversões e comissões geradas pelas suas indicações.",
     },
-    {
-      q: "Qual a diferença entre afiliado e embaixador?",
-      a: "O afiliado ganha comissão por venda indicada. O embaixador é um parceiro mais próximo da marca, com condições especiais, acesso a novidades em primeira mão e mais visibilidade. Conheça o Programa de Embaixadores na página dedicada.",
-    },
   ],
   related: [
-    { label: "Programa de Embaixadores", href: "/programa-de-afiliados/embaixadores" },
     { label: "Como funciona a Vupia", href: "/como-funciona" },
     { label: "Ferramenta para achadinhos", href: "/ferramenta-para-achadinhos" },
     { label: "Sobre a Vupia", href: "/sobre" },
   ],
   extra: (
     <>
-      <CommissionSimulator mode="afiliado" />
+      <CommissionSimulator />
       <section className="mt-10 rounded-[24px] border border-primary/25 bg-primary/5 p-7 text-center sm:p-9">
         <h2 className="text-[clamp(1.3rem,2.6vw,1.75rem)] font-bold leading-[1.2] tracking-tight">
           Fale com a equipe Vupia
@@ -99,10 +105,10 @@ const config: SeoPageConfig = {
 export const Route = createFileRoute("/programa-de-afiliados/")({
   head: () => ({
     meta: [
-      { title: "Programa de Afiliados Vupia | Ganhe Indicando a Vupia" },
-      { name: "description", content: "Ganhe comissões indicando a Vupia: materiais prontos para divulgação, link exclusivo e acompanhamento de resultados. Conheça o Programa de Afiliados Vupia." },
-      { property: "og:title", content: "Programa de Afiliados Vupia | Ganhe Indicando a Vupia" },
-      { property: "og:description", content: "Ganhe comissões indicando a plataforma que automatiza a divulgação de ofertas." },
+      { title: "Programa de Afiliados Vupia | 20% de Comissão Recorrente" },
+      { name: "description", content: "Ganhe 20% de comissão recorrente indicando a Vupia: link exclusivo, materiais prontos para divulgação e acompanhamento de resultados." },
+      { property: "og:title", content: "Programa de Afiliados Vupia | 20% de Comissão Recorrente" },
+      { property: "og:description", content: "Indique a plataforma que automatiza a divulgação de ofertas e receba 20% todo mês." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

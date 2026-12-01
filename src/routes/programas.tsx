@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   BarChart3,
   Check,
-  Crown,
   HeartHandshake,
   Megaphone,
   Sparkles,
@@ -16,15 +15,15 @@ const logoDark = { url: logoDarkSrc };
 export const Route = createFileRoute("/programas")({
   head: () => ({
     meta: [
-      { title: "Afiliados e Embaixadores — Vupia" },
+      { title: "Programa de Afiliados — Vupia" },
       {
         name: "description",
-        content: "Conheça os programas de Afiliados e Embaixadores da Vupia e escolha como participar do crescimento da comunidade.",
+        content: "Indique a Vupia e receba comissão de 20% recorrente por cada venda feita pelo seu link. Materiais prontos, link exclusivo e acompanhamento de resultados.",
       },
-      { property: "og:title", content: "Afiliados e Embaixadores — Vupia" },
+      { property: "og:title", content: "Programa de Afiliados — Vupia" },
       {
         property: "og:description",
-        content: "Escolha como indicar, representar e crescer junto com a Vupia.",
+        content: "Indique, represente e cresça junto com a Vupia com 20% de comissão recorrente.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -33,35 +32,11 @@ export const Route = createFileRoute("/programas")({
   component: ProgramsPage,
 });
 
-const programs = [
-  {
-    icon: BarChart3,
-    title: "Programa de Afiliados",
-    eyebrow: "Para quem quer indicar",
-    description:
-      "Compartilhe a Vupia com sua audiência e receba comissão pelas vendas realizadas através do seu link.",
-    benefits: [
-      "Link exclusivo para suas indicações",
-      "Comissão por cada venda aprovada",
-      "Materiais prontos para divulgação",
-      "Acompanhamento dos resultados",
-    ],
-    cta: "Quero ser afiliado",
-  },
-  {
-    icon: Crown,
-    title: "Programa de Embaixadores",
-    eyebrow: "Para quem quer representar",
-    description:
-      "Faça parte da comunidade mais de perto, represente a Vupia e tenha acesso a benefícios exclusivos.",
-    benefits: [
-      "Condições e benefícios especiais",
-      "Novidades em primeira mão",
-      "Mais visibilidade e reconhecimento",
-      "Participação ativa na comunidade",
-    ],
-    cta: "Quero ser embaixador",
-  },
+const benefits = [
+  "Comissão de 20% recorrente: você recebe todo mês enquanto o cliente continuar assinante",
+  "Link exclusivo para suas indicações",
+  "Materiais prontos para divulgação",
+  "Acompanhamento dos resultados",
 ];
 
 function ProgramsPage() {
@@ -89,40 +64,40 @@ function ProgramsPage() {
               Cresça com a Vupia
             </div>
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.06] sm:text-5xl md:text-6xl">
-              Escolha como você quer <span className="text-growth-rose">crescer com a Vupia</span>
+              Indique a Vupia e ganhe <span className="text-growth-rose">20% recorrente</span>
             </h1>
             <p className="mx-auto mt-5 max-w-[650px] text-base leading-relaxed text-growth-muted md:text-lg">
-              Indique a plataforma, fortaleça a comunidade e transforme sua influência em novas oportunidades.
+              Compartilhe a plataforma com sua audiência e receba comissão todo mês enquanto o cliente continuar assinante.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {programs.map((program, index) => (
-              <article key={program.title} className="flex flex-col border border-growth-border bg-growth-card p-7 shadow-growth sm:p-9">
-                <div className="flex items-start justify-between gap-5">
-                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-growth-icon text-growth-rose shadow-growth-icon">
-                    <program.icon className="h-7 w-7" strokeWidth={2.1} aria-hidden />
-                  </span>
-                  <span className="text-sm font-bold text-growth-rose">0{index + 1}</span>
-                </div>
-                <p className="mt-7 text-xs font-bold uppercase tracking-[0.16em] text-growth-rose">{program.eyebrow}</p>
-                <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">{program.title}</h2>
-                <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-growth-muted">{program.description}</p>
-                <ul className="mt-7 space-y-4 border-t border-growth-border pt-7">
-                  {program.benefits.map((benefit) => (
-                    <li key={benefit} className="flex items-center gap-3 text-[15px] font-semibold">
-                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-growth-check-bg text-growth-rose">
-                        <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
-                      </span>
-                      {benefit}
-                    </li>
-                  ))}
-                </ul>
-                <Button className="mt-9 h-12 w-full rounded-full bg-growth-rose text-sm font-bold text-primary-foreground hover:bg-growth-rose/90">
-                  {program.cta}
-                </Button>
-              </article>
-            ))}
+          <div className="mx-auto mt-12 max-w-[760px]">
+            <article className="flex flex-col border border-growth-border bg-growth-card p-7 shadow-growth sm:p-9">
+              <div className="flex items-start justify-between gap-5">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-growth-icon text-growth-rose shadow-growth-icon">
+                  <BarChart3 className="h-7 w-7" strokeWidth={2.1} aria-hidden />
+                </span>
+                <span className="text-sm font-bold text-growth-rose">01</span>
+              </div>
+              <p className="mt-7 text-xs font-bold uppercase tracking-[0.16em] text-growth-rose">Para quem quer indicar</p>
+              <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">Programa de Afiliados</h2>
+              <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-growth-muted">
+                Compartilhe a Vupia com sua audiência e receba comissão de 20% recorrente pelas vendas realizadas através do seu link.
+              </p>
+              <ul className="mt-7 space-y-4 border-t border-growth-border pt-7">
+                {benefits.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-3 text-[15px] font-semibold">
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-growth-check-bg text-growth-rose">
+                      <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
+                    </span>
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+              <Button asChild className="mt-9 h-12 w-full rounded-full bg-growth-rose text-sm font-bold text-primary-foreground hover:bg-growth-rose/90">
+                <Link to="/programa-de-afiliados">Quero ser afiliado</Link>
+              </Button>
+            </article>
           </div>
 
           <div className="mt-8 grid gap-4 border border-growth-border bg-growth-card p-6 shadow-growth sm:grid-cols-3 sm:p-8">

@@ -25,7 +25,6 @@ import { Route as FuncionalidadesWhatsappParaAfiliadosRouteImport } from './rout
 import { Route as GuiasIndexRouteImport } from './routes/guias.index'
 import { Route as GuiasSlugRouteImport } from './routes/guias.$slug'
 import { Route as ProgramaDeAfiliadosIndexRouteImport } from './routes/programa-de-afiliados.index'
-import { Route as ProgramaDeAfiliadosEmbaixadoresRouteImport } from './routes/programa-de-afiliados/embaixadores'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -114,12 +113,6 @@ const ProgramaDeAfiliadosIndexRoute =
     path: '/programa-de-afiliados/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ProgramaDeAfiliadosEmbaixadoresRoute =
-  ProgramaDeAfiliadosEmbaixadoresRouteImport.update({
-    id: '/programa-de-afiliados/embaixadores',
-    path: '/programa-de-afiliados/embaixadores',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -135,7 +128,6 @@ export interface FileRoutesByFullPath {
   '/funcionalidades/grupos-de-ofertas': typeof FuncionalidadesGruposDeOfertasRoute
   '/funcionalidades/whatsapp-para-afiliados': typeof FuncionalidadesWhatsappParaAfiliadosRoute
   '/guias/$slug': typeof GuiasSlugRoute
-  '/programa-de-afiliados/embaixadores': typeof ProgramaDeAfiliadosEmbaixadoresRoute
   '/achadinhos/': typeof AchadinhosIndexRoute
   '/guias/': typeof GuiasIndexRoute
   '/programa-de-afiliados/': typeof ProgramaDeAfiliadosIndexRoute
@@ -154,7 +146,6 @@ export interface FileRoutesByTo {
   '/funcionalidades/grupos-de-ofertas': typeof FuncionalidadesGruposDeOfertasRoute
   '/funcionalidades/whatsapp-para-afiliados': typeof FuncionalidadesWhatsappParaAfiliadosRoute
   '/guias/$slug': typeof GuiasSlugRoute
-  '/programa-de-afiliados/embaixadores': typeof ProgramaDeAfiliadosEmbaixadoresRoute
   '/achadinhos': typeof AchadinhosIndexRoute
   '/guias': typeof GuiasIndexRoute
   '/programa-de-afiliados': typeof ProgramaDeAfiliadosIndexRoute
@@ -174,7 +165,6 @@ export interface FileRoutesById {
   '/funcionalidades/grupos-de-ofertas': typeof FuncionalidadesGruposDeOfertasRoute
   '/funcionalidades/whatsapp-para-afiliados': typeof FuncionalidadesWhatsappParaAfiliadosRoute
   '/guias/$slug': typeof GuiasSlugRoute
-  '/programa-de-afiliados/embaixadores': typeof ProgramaDeAfiliadosEmbaixadoresRoute
   '/achadinhos/': typeof AchadinhosIndexRoute
   '/guias/': typeof GuiasIndexRoute
   '/programa-de-afiliados/': typeof ProgramaDeAfiliadosIndexRoute
@@ -195,7 +185,6 @@ export interface FileRouteTypes {
     | '/funcionalidades/grupos-de-ofertas'
     | '/funcionalidades/whatsapp-para-afiliados'
     | '/guias/$slug'
-    | '/programa-de-afiliados/embaixadores'
     | '/achadinhos/'
     | '/guias/'
     | '/programa-de-afiliados/'
@@ -214,7 +203,6 @@ export interface FileRouteTypes {
     | '/funcionalidades/grupos-de-ofertas'
     | '/funcionalidades/whatsapp-para-afiliados'
     | '/guias/$slug'
-    | '/programa-de-afiliados/embaixadores'
     | '/achadinhos'
     | '/guias'
     | '/programa-de-afiliados'
@@ -233,7 +221,6 @@ export interface FileRouteTypes {
     | '/funcionalidades/grupos-de-ofertas'
     | '/funcionalidades/whatsapp-para-afiliados'
     | '/guias/$slug'
-    | '/programa-de-afiliados/embaixadores'
     | '/achadinhos/'
     | '/guias/'
     | '/programa-de-afiliados/'
@@ -253,7 +240,6 @@ export interface RootRouteChildren {
   FuncionalidadesGruposDeOfertasRoute: typeof FuncionalidadesGruposDeOfertasRoute
   FuncionalidadesWhatsappParaAfiliadosRoute: typeof FuncionalidadesWhatsappParaAfiliadosRoute
   GuiasSlugRoute: typeof GuiasSlugRoute
-  ProgramaDeAfiliadosEmbaixadoresRoute: typeof ProgramaDeAfiliadosEmbaixadoresRoute
   AchadinhosIndexRoute: typeof AchadinhosIndexRoute
   GuiasIndexRoute: typeof GuiasIndexRoute
   ProgramaDeAfiliadosIndexRoute: typeof ProgramaDeAfiliadosIndexRoute
@@ -373,13 +359,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramaDeAfiliadosIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/programa-de-afiliados/embaixadores': {
-      id: '/programa-de-afiliados/embaixadores'
-      path: '/programa-de-afiliados/embaixadores'
-      fullPath: '/programa-de-afiliados/embaixadores'
-      preLoaderRoute: typeof ProgramaDeAfiliadosEmbaixadoresRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -398,7 +377,6 @@ const rootRouteChildren: RootRouteChildren = {
   FuncionalidadesWhatsappParaAfiliadosRoute:
     FuncionalidadesWhatsappParaAfiliadosRoute,
   GuiasSlugRoute: GuiasSlugRoute,
-  ProgramaDeAfiliadosEmbaixadoresRoute: ProgramaDeAfiliadosEmbaixadoresRoute,
   AchadinhosIndexRoute: AchadinhosIndexRoute,
   GuiasIndexRoute: GuiasIndexRoute,
   ProgramaDeAfiliadosIndexRoute: ProgramaDeAfiliadosIndexRoute,
