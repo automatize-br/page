@@ -417,7 +417,7 @@ function Hero() {
           Ativar oferta de R$ 14,90 <ChevronRight className="h-4 w-4" />
         </a>
         <div id="video-hero" className="mt-8 w-full max-w-[980px] scroll-mt-24 overflow-hidden rounded-[18px] border border-border shadow-[0_30px_80px_-30px_color-mix(in_oklab,var(--primary)_45%,transparent)] md:mt-10 md:rounded-[24px]">
-          <HostVslPlayer />
+          <YoutubeVslPlayer videoId="OxTVbiKqox0" />
         </div>
       </div>
     </section>
@@ -860,6 +860,30 @@ const vslRows = [
 ];
 const vslTabs = ["Visão geral", "Envios", "Lojas", "WhatsApp"];
 const vslNav = [[Home, "Início"], [Search, "Explorar ofertas"], [Settings, "Automações"], [Users, "Meus grupos"], [Link2, "Integrações"]];
+
+const YOUTUBE_VSL_ID = "OxTVbiKqox0";
+
+function YoutubeVslPlayer({
+  videoId = YOUTUBE_VSL_ID,
+  title = "Vupia — como funciona",
+}: {
+  videoId?: string;
+  title?: string;
+}) {
+  return (
+    <div className="aspect-video w-full overflow-hidden bg-black">
+      <iframe
+        src={`https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1`}
+        title={title}
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+        className="h-full w-full border-0"
+      />
+    </div>
+  );
+}
 
 function HostVslPlayer({ videoId = "16ce43d8-d8ff-442f-89fc-7c5eeaebd26f" }: { videoId?: string }) {
   const ref = useRef<HTMLDivElement>(null);

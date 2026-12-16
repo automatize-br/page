@@ -4,7 +4,7 @@
 
 import { useEffect, useState } from "react";
 
-const whatsappNumber = "5571984631170"; // +55 71 98463-1170
+const whatsappNumber = "5571993567104"; // +55 71 99356-7104
 
 // Mensagens pré-preenchidas no wa.me (por contexto).
 const siteMessage = "Ola! Quero mais informacoes da Vupia. Vi no site da Vupia.";
